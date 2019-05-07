@@ -3,7 +3,7 @@
 
 Name:		mod_http2
 Version:	1.11.3
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	module implementing HTTP/2 for Apache 2
 Group:		System Environment/Daemons
 License:	ASL 2.0
@@ -45,6 +45,9 @@ make check
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Thu Apr  4 2019 Joe Orton <jorton@redhat.com> - 1.11.3-2
+- update release (#1695587)
+
 * Tue Oct 16 2018 Lubos Uhliarik <luhliari@redhat.com> - 1.11.3-1
 - new version 1.11.3
 - Resolves: #1633401 - CVE-2018-11763 mod_http2: httpd:  DoS for HTTP/2
