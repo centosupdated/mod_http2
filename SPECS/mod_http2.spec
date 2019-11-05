@@ -53,12 +53,12 @@ make check
 
 %changelog
 * Thu Aug 29 2019 Lubos Uhliarik <luhliari@redhat.com> - 1.11.3-3
-- Resolves: #1744997 - CVE-2019-9511 httpd:2.4/mod_http2: HTTP/2: large amount
+- Resolves: #1744999 - CVE-2019-9511 httpd:2.4/mod_http2: HTTP/2: large amount
   of data request leads to denial of service
-- Resolves: #1745084 - CVE-2019-9516 httpd:2.4/mod_http2: HTTP/2: 0-length
+- Resolves: #1745086 - CVE-2019-9516 httpd:2.4/mod_http2: HTTP/2: 0-length
   headers leads to denial of service
-- Resolves: #1745152 - CVE-2019-9517 httpd:2.4/mod_http2: HTTP/2: request
-  for large response leads to denial of service
+- Resolves: #1745154 - CVE-2019-9517 httpd:2.4/mod_http2: HTTP/2: request for
+  large response leads to denial of service
 
 * Thu Apr  4 2019 Joe Orton <jorton@redhat.com> - 1.11.3-2
 - update release (#1695587)
