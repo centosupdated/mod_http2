@@ -2,8 +2,8 @@
 %{!?_httpd_mmn: %global _httpd_mmn %(cat %{_includedir}/httpd/.mmn 2>/dev/null || echo 0-0)}
 
 Name:		mod_http2
-Version:	1.11.3
-Release:	3%{?dist}
+Version:	1.15.7
+Release:	1%{?dist}
 Summary:	module implementing HTTP/2 for Apache 2
 Group:		System Environment/Daemons
 License:	ASL 2.0
@@ -13,10 +13,6 @@ BuildRequires:	pkgconfig, httpd-devel >= 2.4.20, libnghttp2-devel >= 1.7.0, open
 Requires:	httpd-mmn = %{_httpd_mmn}
 Conflicts:      httpd < 2.4.25-8
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=1741860
-# https://bugzilla.redhat.com/show_bug.cgi?id=1741864
-# https://bugzilla.redhat.com/show_bug.cgi?id=1741868
-Patch200: httpd-2.4.34-CVE-2019-9511-and-9516-and-9517.patch
 
 %description
 The mod_h2 Apache httpd module implements the HTTP2 protocol (h2+h2c) on
@@ -24,8 +20,6 @@ top of libnghttp2 for httpd 2.4 servers.
 
 %prep
 %setup -q
-
-%patch200 -p1 -b .CVE-2019-9511-and-9516-and-9517
 
 %build
 %configure
@@ -52,6 +46,18 @@ make check
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Tue Apr 14 2020 Lubos Uhliarik <luhliari@redhat.com> - 1.15.7-1
+- new version 1.15.7
+- Resolves: #1814236 - RFE: mod_http2 rebase 
+- Resolves: #1747289 - CVE-2019-10082 httpd:2.4/mod_http2: httpd: 
+  read-after-free in h2 connection shutdown
+- Resolves: #1696099 - CVE-2019-0197 httpd:2.4/mod_http2: httpd: 
+  mod_http2: possible crash on late upgrade
+- Resolves: #1696094 - CVE-2019-0196 httpd:2.4/mod_http2: httpd:
+  mod_http2: read-after-free on a string compare
+- Resolves: #1677591 - CVE-2018-17189 httpd:2.4/mod_http2: httpd: 
+  mod_http2: DoS via slow, unneeded request bodies
+
 * Thu Aug 29 2019 Lubos Uhliarik <luhliari@redhat.com> - 1.11.3-3
 - Resolves: #1744999 - CVE-2019-9511 httpd:2.4/mod_http2: HTTP/2: large amount
   of data request leads to denial of service
