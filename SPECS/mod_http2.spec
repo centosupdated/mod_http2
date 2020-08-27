@@ -3,12 +3,13 @@
 
 Name:		mod_http2
 Version:	1.15.7
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	module implementing HTTP/2 for Apache 2
 Group:		System Environment/Daemons
 License:	ASL 2.0
 URL:		https://icing.github.io/mod_h2/
 Source0:	https://github.com/icing/mod_h2/releases/download/v%{version}/mod_http2-%{version}.tar.gz
+Patch1:		mod_http2-1.15.7-CVE-2020-9490.patch
 BuildRequires:	pkgconfig, httpd-devel >= 2.4.20, libnghttp2-devel >= 1.7.0, openssl-devel >= 1.0.2
 Requires:	httpd-mmn = %{_httpd_mmn}
 Conflicts:      httpd < 2.4.25-8
@@ -20,6 +21,7 @@ top of libnghttp2 for httpd 2.4 servers.
 
 %prep
 %setup -q
+%patch1 -p1 -b .CVE-2020-9490
 
 %build
 %configure
@@ -46,6 +48,10 @@ make check
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Mon Aug 17 2020 Lubos Uhliarik <luhliari@redhat.com> - 1.15.7-2
+- Resolves: #1869073 - CVE-2020-9490 httpd:2.4/mod_http2: httpd: 
+  Push diary crash on specifically crafted HTTP/2 header
+
 * Tue Apr 14 2020 Lubos Uhliarik <luhliari@redhat.com> - 1.15.7-1
 - new version 1.15.7
 - Resolves: #1814236 - RFE: mod_http2 rebase 
