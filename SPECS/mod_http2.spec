@@ -3,7 +3,7 @@
 
 Name:		mod_http2
 Version:	1.11.3
-Release:	3%{?dist}
+Release:	3%{?dist}.1
 Summary:	module implementing HTTP/2 for Apache 2
 Group:		System Environment/Daemons
 License:	ASL 2.0
@@ -17,6 +17,8 @@ Conflicts:      httpd < 2.4.25-8
 # https://bugzilla.redhat.com/show_bug.cgi?id=1741864
 # https://bugzilla.redhat.com/show_bug.cgi?id=1741868
 Patch200: httpd-2.4.34-CVE-2019-9511-and-9516-and-9517.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1866560
+Patch201: mod_http2-1.11.3-CVE-2020-9490.patch
 
 %description
 The mod_h2 Apache httpd module implements the HTTP2 protocol (h2+h2c) on
@@ -26,6 +28,7 @@ top of libnghttp2 for httpd 2.4 servers.
 %setup -q
 
 %patch200 -p1 -b .CVE-2019-9511-and-9516-and-9517
+%patch201 -p1 -b .CVE-2020-9490
 
 %build
 %configure
@@ -52,6 +55,10 @@ make check
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Tue Aug 18 2020 Lubos Uhliarik <luhliari@redhat.com> - 1.11.3-3.1
+- Resolves: #1869072 - CVE-2020-9490 httpd:2.4/mod_http2: httpd: Push diary
+  crash on specifically crafted HTTP/2 header
+
 * Thu Aug 29 2019 Lubos Uhliarik <luhliari@redhat.com> - 1.11.3-3
 - Resolves: #1744999 - CVE-2019-9511 httpd:2.4/mod_http2: HTTP/2: large amount
   of data request leads to denial of service
