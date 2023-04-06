@@ -3,19 +3,26 @@
 
 Name:		mod_http2
 Version:	1.15.19
-Release:	2%{?dist}
+Release:	3%{?dist}.5
 Summary:	module implementing HTTP/2 for Apache 2
 License:	ASL 2.0
 URL:		https://icing.github.io/mod_h2/
 Source0:	https://github.com/icing/mod_h2/releases/download/v%{version}/mod_http2-%{version}.tar.gz
 Patch1:         mod_http2-1.14.1-buildfix.patch
 Patch2:         mod_http2-1.15.14-openssl30.patch
+
+# Security patches:
+# https://bugzilla.redhat.com/show_bug.cgi?id=2034672
+Patch100:       mod_http2-1.15.19-CVE-2021-44224.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2176209
+Patch101:       mod_http2-1.15.19-CVE-2023-25690.patch
+
 BuildRequires: make
 BuildRequires:  gcc
 BuildRequires:	pkgconfig, httpd-devel >= 2.4.20, libnghttp2-devel >= 1.7.0, openssl-devel >= 1.0.2
 BuildRequires:  autoconf, libtool, /usr/bin/hostname
 Requires:	httpd-mmn = %{_httpd_mmn}
-Conflicts:      httpd < 2.4.25-8
+Conflicts:      httpd < 2.4.53-7%{?dist}.4
 
 %description
 The mod_h2 Apache httpd module implements the HTTP2 protocol (h2+h2c) on
@@ -25,6 +32,9 @@ top of libnghttp2 for httpd 2.4 servers.
 %setup -q
 %patch1 -p1 -b .buildfix
 %patch2 -p1 -b .openssl30
+
+%patch100 -p1 -b .CVE-2021-44224
+%patch101 -p1 -b .CVE-2023-25690
 
 %build
 autoreconf -i
@@ -49,6 +59,14 @@ echo "LoadModule proxy_http2_module modules/mod_proxy_http2.so" > %{buildroot}%{
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Thu Mar 16 2023 Luboš Uhliarik <luhliari@redhat.com> - 1.15.19-3.5
+- Resolves: #2177751 - CVE-2023-25690 httpd: HTTP request splitting with
+  mod_rewrite and mod_proxy
+
+* Mon Mar 21 2022 Luboš Uhliarik <luhliari@redhat.com> - 1.15.19-3
+- Resolves: #2066311 - CVE-2021-44224 httpd: possible NULL dereference or SSRF
+  in forward proxy configurations
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.15.19-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
